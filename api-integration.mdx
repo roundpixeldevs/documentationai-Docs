@@ -1,0 +1,63 @@
+---
+title: "API Integration"
+---
+
+## Integrating Our APIs
+
+Our APIs provide a robust and flexible way to connect with Roundpixel Studio's services. This guide will walk you through the process of integrating our APIs into your applications.
+
+### Authentication
+
+To authenticate, use the API key you received upon registration. This key should be included in the header of every request.
+
+```json
+{
+  "Authorization": "Bearer YOUR_API_KEY"
+}
+```
+
+### Example Request
+
+<Request tabs="JavaScript,Python,cURL">
+  ```javascript
+  const response = await fetch('/api/v1/resource', {
+    method: 'GET',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  });
+  ```
+  ```python
+  import requests
+  response = requests.get('/api/v1/resource', headers={'Authorization': 'Bearer YOUR_API_KEY'})
+  ```
+  ```bash
+  curl -X GET \
+    'https://api.roundpixel.com/v1/resource' \
+    -H 'Authorization: Bearer YOUR_API_KEY'
+  ```
+</Request>
+
+### Error Handling
+
+<Response tabs="400,401,500">
+  ```json
+  {
+    "error": "Bad Request"
+  }
+  ```
+  ```json
+  {
+    "error": "Unauthorized"
+  }
+  ```
+  ```json
+  {
+    "error": "Internal Server Error"
+  }
+  ```
+</Response>
+
+<Callout kind="alert">
+  Always handle errors gracefully to ensure a smooth user experience.
+</Callout>
